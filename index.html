@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="快捷入口">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="极简启动器 · 四十余常用网站一站直达">
+    <title>快捷入口</title>
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --card-bg: #ffffff;
+            --card-border: rgba(0, 0, 0, 0.04);
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.04);
+            --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.05), 0 8px 28px rgba(0, 0, 0, 0.08);
+            --text-primary: #1c1c1e;
+            --hint-bg: #ffffff;
+            --hint-text: #6b625a;
+            --hint-border: rgba(0, 0, 0, 0.04);
+            --category-dot: #d4a574;
+            --category-text: #8b7355;
+            --safe-bottom: env(safe-area-inset-bottom, 20px);
+            --safe-top: env(safe-area-inset-top, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1c1c1e;
+                --card-bg: #2c2c2e;
+                --card-border: rgba(255, 255, 255, 0.04);
+                --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.20), 0 4px 14px rgba(0, 0, 0, 0.25);
+                --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.30), 0 8px 28px rgba(0, 0, 0, 0.35);
+                --text-primary: #f0ede8;
+                --hint-bg: #2c2c2e;
+                --hint-text: #a8a29a;
+                --hint-border: rgba(255, 255, 255, 0.04);
+                --category-dot: #c8966a;
+                --category-text: #b8a590;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            padding-top: calc(32px + var(--safe-top));
+            padding-bottom: calc(28px + var(--safe-bottom));
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: fadeInUp 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category {
+            width: 100%;
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+            padding-left: 3px;
+        }
+        .category-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--category-dot);
+            flex-shrink: 0;
+            transition: background 0.4s ease;
+            box-shadow: 0 0 0 3px rgba(200, 150, 106, 0.12);
+        }
+        .category-title {
+            font-size: 13px;
+            font-weight: 650;
+            color: var(--category-text);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            transition: color 0.4s ease;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+        @media (min-width: 580px) {
+            .card-grid { grid-template-columns: repeat(3, 1fr); gap: 13px; }
+        }
+        @media (min-width: 820px) {
+            .card-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 20px 10px 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            -webkit-touch-callout: none;
+        }
+        .card:active {
+            transform: scale(0.955);
+            box-shadow: var(--card-shadow-hover);
+            transition: all 0.08s ease;
+            border-color: rgba(200, 150, 106, 0.18);
+        }
+        .card:focus-visible {
+            box-shadow: 0 0 0 3.5px rgba(200, 150, 106, 0.25);
+            border-color: rgba(200, 150, 106, 0.35);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            background: rgba(200, 150, 106, 0.08);
+            transition: background 0.3s ease;
+        }
+        .card:active .card-icon {
+            background: rgba(200, 150, 106, 0.15);
+            transform: translateY(1px);
+        }
+        .card-name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 0.3px;
+            transition: color 0.4s ease;
+        }
+
+        .hint-banner {
+            width: 100%;
+            background: var(--hint-bg);
+            border-radius: 16px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            color: var(--hint-text);
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--hint-border);
+            transition: all 0.4s ease;
+            line-height: 1.5;
+            letter-spacing: 0.2px;
+        }
+        .hint-banner .hint-icon { font-size: 20px; flex-shrink: 0; }
+        .hint-banner.hidden { display: none; }
+
+        @media (prefers-color-scheme: dark) {
+            .card-icon { background: rgba(200, 150, 106, 0.12); }
+            .card:active .card-icon { background: rgba(200, 150, 106, 0.20); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- AI 助手 -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">AI 助手</span></div>
+            <div class="card-grid">
+                <a href="https://chat.deepseek.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🤖</div><div class="card-name">DeepSeek</div></a>
+                <a href="https://www.doubao.com/chat" target="_blank" rel="noopener" class="card"><div class="card-icon">🫘</div><div class="card-name">豆包</div></a>
+                <a href="https://grok.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🧠</div><div class="card-name">Grok</div></a>
+            </div>
+        </div>
+
+        <!-- 购物生活 -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">购物生活</span></div>
+            <div class="card-grid">
+                <a href="https://m.taobao.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🛒</div><div class="card-name">淘宝</div></a>
+                <a href="https://m.jd.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🛍️</div><div class="card-name">京东</div></a>
+                <a href="https://mobile.pinduoduo.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🎯</div><div class="card-name">拼多多</div></a>
+                <a href="https://www.goofish.com/"_blank" rel="noopener" class="card"><div class="card-icon">🔄</div><div class="card-name">闲鱼</div></a>
+                <a href="https://waimai.meituan.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🛵</div><div class="card-name">美团外卖</div></a>
+                <a href="https://i.meituan.com/mttouch/page/home" target="_blank" rel="noopener" class="card"><div class="card-icon">🍽️</div><div class="card-name">美团</div></a>
+            </div>
+        </div>
+
+        <!-- 出行旅游 -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">出行旅游</span></div>
+            <div class="card-grid">
+                <a href="https://www.12306.cn" target="_blank" rel="noopener" class="card"><div class="card-icon">🚄</div><div class="card-name">12306</div></a>
+                <a href="https://m.ctrip.com" target="_blank" rel="noopener" class="card"><div class="card-icon">✈️</div><div class="card-name">携程旅行</div></a>
+                <a href="https://map.baidu.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🗺️</div><div class="card-name">百度地图</div></a>
+                <a href="https://m.damai.cn" target="_blank" rel="noopener" class="card"><div class="card-icon">🎫</div><div class="card-name">大麦</div></a>
+                <a href="https://m.motianlun.cn/" target="_blank" rel="noopener" class="card"><div class="card-icon">🎡</div><div class="card-name">摩天轮</div></a>
+            </div>
+        </div>
+
+        <!-- 社交平台 -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">社交平台</span></div>
+            <div class="card-grid">
+                <a href="https://m.weibo.cn" target="_blank" rel="noopener" class="card"><div class="card-icon">📢</div><div class="card-name">微博</div></a>
+                <a href="https://mobile.twitter.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🐦</div><div class="card-name">Twitter</div></a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="card"><div class="card-icon">📷</div><div class="card-name">Instagram</div></a>
+                <a href="https://www.xiaohongshu.com" target="_blank" rel="noopener" class="card"><div class="card-icon">📕</div><div class="card-name">小红书</div></a>
+                <a href="https://www.zhihu.com" target="_blank" rel="noopener" class="card"><div class="card-icon">❓</div><div class="card-name">知乎</div></a>
+            </div>
+        </div>
+
+        <!-- 影音娱乐 (包含 QQ 阅读) -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">影音娱乐</span></div>
+            <div class="card-grid">
+                <a href="https://www.douyin.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🎵</div><div class="card-name">抖音</div></a>
+                <a href="https://m.bilibili.com" target="_blank" rel="noopener" class="card"><div class="card-icon">📺</div><div class="card-name">哔哩哔哩</div></a>
+                <a href="https://fanqienovel.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🍅</div><div class="card-name">番茄小说</div></a>
+                <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="card"><div class="card-icon">🎮</div><div class="card-name">Steam</div></a>
+                <a href="https://ubook.reader.qq.com/" target="_blank" rel="noopener" class="card"><div class="card-icon">📚</div><div class="card-name">QQ阅读</div></a>
+            </div>
+        </div>
+
+        <!-- 邮箱 -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">邮箱</span></div>
+            <div class="card-grid">
+                <a href="https://mail.google.com" target="_blank" rel="noopener" class="card"><div class="card-icon">📧</div><div class="card-name">Gmail</div></a>
+                <a href="https://w.mail.qq.com" target="_blank" rel="noopener" class="card"><div class="card-icon">📬</div><div class="card-name">QQ邮箱</div></a>
+            </div>
+        </div>
+
+        <!-- 实用工具 -->
+        <div class="category">
+            <div class="category-header"><span class="category-dot"></span><span class="category-title">实用工具</span></div>
+            <div class="card-grid">
+                <a href="https://pan.baidu.com" target="_blank" rel="noopener" class="card"><div class="card-icon">💾</div><div class="card-name">百度网盘</div></a>
+                <a href="https://wap.10086.cn/zj/index_571_571.html" class="card"><div class="card-icon">📶</div><div class="card-name">中国移动</div></a>
+                <a href="https://www.chinaunicom.com/?t=1782911022516" rel="noopener" class="card"><div class="card-icon">📞</div><div class="card-name">中国联通</div></a>
+            </div>
+        </div>
+
+        <div class="hint-banner" id="hintBanner">
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const isStandalone = (() => {
+                if (typeof navigator !== 'undefined' && navigator.standalone !== undefined) return navigator.standalone;
+                if (typeof window !== 'undefined' && window.matchMedia) return window.matchMedia('(display-mode: standalone)').matches;
+                return false;
+            })();
+
+            const hintBanner = document.getElementById('hintBanner');
+            if (isStandalone && hintBanner) hintBanner.classList.add('hidden');
+
+            function generateIcon() {
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 180;
+                const ctx = canvas.getContext('2d');
+                const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                ctx.fillStyle = dark ? '#2c2c2e' : '#ffffff';
+                ctx.beginPath(); ctx.roundRect(0,0,180,180,42); ctx.fill();
+                ['#7c6ff7','#f56c5e','#5b9bd5','#e868a0','#4db8a5','#e8c56d'].forEach((c,i) => {
+                    const a = (i/6)*Math.PI*2 - Math.PI/2;
+                    ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+                    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(90+Math.cos(a)*38, 90+Math.sin(a)*38, 17, 0, 2*Math.PI); ctx.fill();
+                });
+                return canvas.toDataURL();
+            }
+            const iconUri = generateIcon();
+            let iconLink = document.querySelector('link[rel="apple-touch-icon"]');
+            if (!iconLink) { iconLink = document.createElement('link'); iconLink.rel = 'apple-touch-icon'; iconLink.sizes = '180x180'; document.head.appendChild(iconLink); }
+            iconLink.href = iconUri;
+
+            function manifest(icon) {
+                const m = { name:'快捷入口', short_name:'快捷入口', start_url:location.href.split('?')[0], display:'standalone', orientation:'portrait', background_color:'#ffffff', theme_color:'#ffffff', icons:[{src:icon, sizes:'180x180', type:'image/png'}], lang:'zh-CN' };
+                const b = new Blob([JSON.stringify(m)], {type:'application/manifest+json'});
+                const u = URL.createObjectURL(b);
+                let link = document.querySelector('link[rel="manifest"]');
+                if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link); }
+                link.href = u;
+            }
+            manifest(iconUri);
+
+            if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{
+                const newIcon = generateIcon();
+                const ml = document.querySelector('link[rel="manifest"]');
+                if (ml && ml.href && ml.href.startsWith('blob:')) URL.revokeObjectURL(ml.href);
+                manifest(newIcon);
+                iconLink.href = newIcon;
+            });
+
+            if (isStandalone) {
+                document.querySelectorAll('.card').forEach(c => {
+                    c.addEventListener('click', function(e) {
+                        const href = this.getAttribute('href');
+                        if (href && href.startsWith('http')) { e.preventDefault(); window.open(href, '_blank'); }
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
